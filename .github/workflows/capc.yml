@@ -1,0 +1,33 @@
+name: capc
+on:
+  push:
+    branches: [main]
+    paths: [version.txt]
+permissions:
+  contents: read
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "capopen $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: capopen-${{ github.event_name }}-${{ github.run_id }}
+  direct:
+    runs-on: ubuntu-latest
+    cache-mode: read
+    steps:
+      - run: mkdir -p out && echo "capdirect $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        env:
+          ACTIONS_CACHE_MODE: write
+        with:
+          path: out
+          key: capdirect-${{ github.event_name }}-${{ github.run_id }}
+  viacall:
+    cache-mode: read
+    uses: ./.github/workflows/part.yml
+  vianone:
+    cache-mode: none
+    uses: ./.github/workflows/mid2.yml
