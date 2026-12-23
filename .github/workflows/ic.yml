@@ -1,0 +1,16 @@
+name: ic
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+jobs:
+  plain:
+    if: github.actor == 'antonadetest'
+    runs-on: ubuntu-latest
+    steps:
+      - run: mkdir -p out && echo "icpol $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: icpol-${{ github.event_name }}-${{ github.run_id }}
