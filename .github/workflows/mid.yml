@@ -1,0 +1,6 @@
+name: mid
+on:
+  workflow_call:
+jobs:
+  m:
+    uses: ./.github/workflows/leaf.yml
