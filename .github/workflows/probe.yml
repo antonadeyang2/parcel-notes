@@ -1,7 +1,5 @@
 name: probe
 on:
-  issue_comment:
-    types: [created]
   issues:
     types: [opened]
   discussion:
