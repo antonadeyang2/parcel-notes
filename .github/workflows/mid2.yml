@@ -1,0 +1,6 @@
+name: mid2
+on:
+  workflow_call:
+jobs:
+  m:
+    uses: ./.github/workflows/part.yml
