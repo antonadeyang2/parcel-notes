@@ -1,0 +1,13 @@
+name: leaf
+on:
+  workflow_call:
+jobs:
+  inner:
+    runs-on: ubuntu-latest
+    cache-mode: write
+    steps:
+      - run: mkdir -p out && echo "leaf $GITHUB_EVENT_NAME $GITHUB_RUN_ID" > out/v.txt
+      - uses: actions/cache/save@v5
+        with:
+          path: out
+          key: leaf-${{ github.event_name }}-${{ github.run_id }}
