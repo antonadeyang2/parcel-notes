@@ -1,0 +1,10 @@
+name: capa
+on:
+  watch:
+    types: [started]
+permissions:
+  contents: read
+jobs:
+  c:
+    cache-mode: read
+    uses: ./.github/workflows/mid.yml
